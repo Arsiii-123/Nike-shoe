@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nike Landing Page</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Icons (hamburger) -->
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo">
+    </div>
+
+    <!-- Hamburger -->
+    <div class="menu-icon" id="menu-icon">
+      <i class='bx bx-menu'></i>
+    </div>
+
+    <!-- Nav -->
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Men.html">Men</a></li>
+        <li><a href="woman.html">Women</a></li>
+        <li><a href="contect.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="main">
+    <div class="content">
+      <h1>NIKE SHOES</h1>
+      <p>
+        Nike shoes are known for their high quality, combining innovation,
+        comfort, and durability.
+      </p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="image">
+      <img src="nike shoe.jpg" alt="Nike Shoe">
+    </div>
+  </section>
+
+  <!-- Popup Overlay -->
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <span class="close" id="closeBtn">&times;</span>
+
+      <h2>Order Nike Shoes</h2>
+
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="text" placeholder="Address" required>
+
+        <button type="submit">Submit Order</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="nike-footer">
+    <div class="nike-footer-grid">
+
+      <!-- Brand -->
+      <div class="nike-footer-brand">
+        <span class="nike-logo">NIKE</span>
+        <p>Just Do It. Nike brings you the world's best athletic footwear, apparel, and gear. Built for champions. Made
+          for everyone.</p>
+
+        <div class="nike-socials">
+          <a class="nike-social-btn nk-fb" href="#" title="Facebook">📘</a>
+          <a class="nike-social-btn nk-ig" href="#" title="Instagram">📸</a>
+          <a class="nike-social-btn nk-tw" href="#" title="Twitter">🐦</a>
+          <a class="nike-social-btn nk-yt" href="#" title="YouTube">▶️</a>
+        </div>
+
+        <div class="nike-newsletter">
+          <input type="email" id="nikeEmail" placeholder="Enter your email" />
+          <button id="nikeSubscribe">Subscribe</button>
+        </div>
+      </div>
+
+      <!-- Men -->
+      <div class="nike-footer-col">
+        <h4>Men</h4>
+        <ul>
+          <li><a href="#">Running Shoes</a></li>
+          <li><a href="#">Training Shoes</a></li>
+          <li><a href="#">Basketball</a></li>
+          <li><a href="#">Casual Wear</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Women -->
+      <div class="nike-footer-col">
+        <h4>Women</h4>
+        <ul>
+          <li><a href="#">Running Shoes</a></li>
+          <li><a href="#">Training Shoes</a></li>
+          <li><a href="#">Yoga & Studio</a></li>
+          <li><a href="#">Casual Wear</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Help -->
+      <div class="nike-footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Order Status</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="nike-footer-divider" />
+
+    <div class="nike-footer-bottom">
+      <p>© 2026 <span>Nike, Inc.</span> All Rights Reserved.</p>
+      <div class="nike-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+      <button class="nike-back-top" id="nikeBackTop">↑</button>
+    </div>
+  </footer>
+
+  <div class="nike-toast" id="nikeToast"></div>
+
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>

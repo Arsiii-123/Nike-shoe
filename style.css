@@ -1,0 +1,498 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #cf031d;
+  color: white;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: sticky;
+  background-color: #c40000;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo img {
+  width: 100px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  /* white look for red navbar */
+}
+
+/* Nav */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffd6d6;
+}
+
+/* Hamburger */
+.menu-icon {
+  font-size: 30px;
+  cursor: pointer;
+  display: none;
+}
+
+/* Main */
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 60px;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.content {
+  max-width: 500px;
+}
+
+.content h1 {
+  font-size: 65px;
+  padding-left: 60px;
+}
+
+.content p {
+  margin: 20px 0;
+  margin-bottom: 30px;
+  padding-left: 60px;
+}
+
+.btn {
+  background: #ff7b7b;
+  padding: 10px 25px;
+  border-radius: 25px;
+  margin-left: 60px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.btn:hover {
+  background-color: white;
+  color: #cf031d;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 1);
+}
+
+/* Image */
+.image img {
+  max-width: 500px;
+  width: 100%;
+  margin-right: 100px;
+
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%;
+    left: -100%;
+    width: 100%;
+    background: #cf031d;
+    transition: 0.3s;
+  }
+
+  nav.active {
+    left: 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .main {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .content h1 {
+    font-size: 35px;
+  }
+}
+
+.image {
+  overflow: hidden;
+  /* important hai zoom ke liye */
+  border-radius: 15px;
+  /* optional smooth look */
+}
+
+.image img {
+  width: 80%;
+  max-width: 700px;
+  height: auto;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* Hover Effect */
+.image:hover img {
+  transform: scale(1.1);
+  /* zoom */
+  filter: brightness(1.1);
+  /* halka glow */
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: white;
+  color: black;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+.popup-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.popup-box button {
+  background: #cf031d;
+  color: white;
+  padding: 10px;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.close {
+  float: right;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* ===== NIKE FOOTER ===== */
+.nike-footer {
+  background-color: #1a1a1a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  color: white;
+  padding: 60px 60px 30px;
+  font-family: 'Arial', sans-serif;
+}
+
+.nike-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+
+/* Brand col */
+.nike-footer-brand .nike-logo {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: white;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.nike-footer-brand p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 280px;
+}
+
+/* Social icons */
+.nike-socials {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.nike-social-btn {
+  width: 40px;
+  height: 40px;
+  background: #e60000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  border: none;
+}
+
+.nike-social-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(230, 0, 0, 0.4);
+}
+
+/* Newsletter */
+.nike-newsletter {
+  display: flex;
+  gap: 0;
+  max-width: 300px;
+}
+
+.nike-newsletter input {
+  flex: 1;
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  color: white;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.nike-newsletter input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.nike-newsletter input:focus {
+  border-color: #e60000;
+}
+
+.nike-newsletter button {
+  padding: 11px 18px;
+  background: #e60000;
+  color: white;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.nike-newsletter button:hover {
+  background: #cc0000;
+}
+
+/* Footer columns */
+.nike-footer-col h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.nike-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nike-footer-col ul li a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.88rem;
+  transition: color 0.3s;
+}
+
+.nike-footer-col ul li a:hover {
+  color: #e60000;
+}
+
+/* Divider */
+.nike-footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 1200px;
+  margin: 0 auto 28px;
+}
+
+/* Bottom bar */
+.nike-footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.nike-footer-bottom p {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+}
+
+.nike-footer-bottom p span {
+  color: #e60000;
+}
+
+.nike-bottom-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nike-bottom-links a {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nike-bottom-links a:hover {
+  color: #e60000;
+}
+
+.nike-back-top {
+  background: #e60000;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: Arial, sans-serif;
+}
+
+.nike-back-top:hover {
+  background: #cc0000;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(230, 0, 0, 0.5);
+}
+
+/* Toast */
+.nike-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  font-family: Arial, sans-serif;
+}
+
+.nike-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nike-footer {
+    padding: 50px 30px 24px;
+  }
+
+  .nike-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .nike-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .nike-footer {
+    padding: 40px 20px 20px;
+  }
+
+  .nike-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .nike-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nike-bottom-links {
+    justify-content: center;
+  }
+
+  .nike-newsletter {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .nike-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

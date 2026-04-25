@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Men Shoes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #cf031d;
+            color: white;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: sticky;
+            background-color: #c40000;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            width: 100px;
+            height: auto;
+            filter: brightness(0) invert(1);
+            /* white look for red navbar */
+        }
+
+        /* Nav */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #ffd6d6;
+        }
+
+        .menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* TITLE */
+        #section {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            font-size: 30px;
+        }
+
+        /* GRID FIX */
+        #menu_row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 30px;
+        }
+
+        /* 
+        .logo img {
+            width: 45px;
+            height: auto;
+            filter: brightness(0) invert(1);
+            /* white look for red navbar */
+
+        /*
+
+        /* CARD */
+        #menu_col {
+            background: white;
+            padding: 20px;
+            padding-top: 35px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #menu_col h2 {
+            background-color: #E10600;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-family: cursive;
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        /* IMAGE */
+        #image {
+            width: 180px;
+            height: 180px;
+            margin: auto;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
+            border-radius: 50%;
+        }
+
+        #image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s ease;
+        }
+
+        #image img:hover {
+            transform: scale(1.1);
+        }
+
+        /* PRICE */
+        .price {
+            margin-top: 10px;
+            color: black;
+            font-size: 16px;
+        }
+
+        /* POPUP */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-box {
+            background: white;
+            padding: 20px;
+            width: 90%;
+            max-width: 320px;
+            border-radius: 10px;
+        }
+
+        .popup-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        .popup-box button {
+            width: 100%;
+            padding: 10px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            .menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #b30000;
+                text-align: center;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+        }
+
+        .nike-footer {
+            background-color: #1a1a1a;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 60px 60px 30px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .nike-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        /* Brand col */
+        .nike-footer-brand .nike-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .nike-footer-brand p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 280px;
+        }
+
+        /* Social icons */
+        .nike-socials {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .nike-social-btn {
+            width: 40px;
+            height: 40px;
+            background: #e60000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: none;
+        }
+
+        .nike-social-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(230, 0, 0, 0.4);
+        }
+
+        /* Newsletter */
+        .nike-newsletter {
+            display: flex;
+            gap: 0;
+            max-width: 300px;
+        }
+
+        .nike-newsletter input {
+            flex: 1;
+            padding: 11px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+            color: white;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .nike-newsletter input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .nike-newsletter input:focus {
+            border-color: #e60000;
+        }
+
+        .nike-newsletter button {
+            padding: 11px 18px;
+            background: #e60000;
+            color: white;
+            border: none;
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .nike-newsletter button:hover {
+            background: #cc0000;
+        }
+
+        /* Footer columns */
+        .nike-footer-col h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nike-footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nike-footer-col ul li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.88rem;
+            transition: color 0.3s;
+        }
+
+        .nike-footer-col ul li a:hover {
+            color: #e60000;
+        }
+
+        /* Divider */
+        .nike-footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 1200px;
+            margin: 0 auto 28px;
+        }
+
+        /* Bottom bar */
+        .nike-footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .nike-footer-bottom p {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.8rem;
+        }
+
+        .nike-footer-bottom p span {
+            color: #e60000;
+        }
+
+        .nike-bottom-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nike-bottom-links a {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nike-bottom-links a:hover {
+            color: #e60000;
+        }
+
+        .nike-back-top {
+            background: #e60000;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: Arial, sans-serif;
+        }
+
+        .nike-back-top:hover {
+            background: #cc0000;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(230, 0, 0, 0.5);
+        }
+
+        /* Toast */
+        .nike-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            z-index: 9999;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            font-family: Arial, sans-serif;
+        }
+
+        .nike-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nike-footer {
+                padding: 50px 30px 24px;
+            }
+
+            .nike-footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .nike-footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nike-footer {
+                padding: 40px 20px 20px;
+            }
+
+            .nike-footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .nike-footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nike-bottom-links {
+                justify-content: center;
+            }
+
+            .nike-newsletter {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nike-footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo">
+        </div>
+        <div class="menu" onclick="toggleMenu()">☰</div>
+
+        <nav>
+            <ul id="navList">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Men.html">Men</a></li>
+                <li><a href="woman.html">Women</a></li>
+                <li><a href="contect.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1 id="section">Nike Woman's Shoes</h1>
+
+    <!-- ===== ALL YOUR ORIGINAL 9 IMAGES ===== -->
+    <div id="menu_row">
+
+        <div id="menu_col">
+            <h2>Low Category</h2>
+            <div id="image" onclick="openForm()"><img src="woman 1.jfif"></div>
+            <h3 class="price">Rs. 1000</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 2.jfif"></div>
+            <h3 class="price">Rs. 1500</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 3.jfif"></div>
+            <h3 class="price">Rs. 2000</h3>
+        </div>
+
+        <div id="menu_col">
+            <h2>Normal Category</h2>
+            <div id="image" onclick="openForm()"><img src="woman 4.jfif"></div>
+            <h3 class="price">Rs. 2500</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 5.jfif"></div>
+            <h3 class="price">Rs. 3000</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 6.jfif"></div>
+            <h3 class="price">Rs. 3500</h3>
+        </div>
+
+        <div id="menu_col">
+            <h2>High Category</h2>
+            <div id="image" onclick="openForm()"><img src="woman 7.jfif"></div>
+            <h3 class="price">Rs. 5000</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 8.jfif"></div>
+            <h3 class="price">Rs. 6000</h3>
+
+            <div id="image" onclick="openForm()"><img src="woman 9.jfif"></div>
+            <h3 class="price">Rs. 7000</h3>
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+        <div class="popup-box">
+            <h3>Order Form</h3>
+
+            <input id="name" placeholder="Name">
+            <input id="phone" placeholder="Phone">
+            <input id="address" placeholder="Address">
+
+            <button onclick="submitOrder()">Submit</button>
+        </div>
+    </div>
+
+    <footer class="nike-footer">
+        <div class="nike-footer-grid">
+
+            <!-- Brand -->
+            <div class="nike-footer-brand">
+                <span class="nike-logo">NIKE</span>
+                <p>Just Do It. Nike brings you the world's best athletic footwear, apparel, and gear. Built for
+                    champions. Made for everyone.</p>
+
+                <div class="nike-socials">
+                    <a class="nike-social-btn nk-fb" href="#" title="Facebook">📘</a>
+                    <a class="nike-social-btn nk-ig" href="#" title="Instagram">📸</a>
+                    <a class="nike-social-btn nk-tw" href="#" title="Twitter">🐦</a>
+                    <a class="nike-social-btn nk-yt" href="#" title="YouTube">▶️</a>
+                </div>
+
+                <div class="nike-newsletter">
+                    <input type="email" id="nikeEmail" placeholder="Enter your email" />
+                    <button id="nikeSubscribe">Subscribe</button>
+                </div>
+            </div>
+
+            <!-- Men -->
+            <div class="nike-footer-col">
+                <h4>Men</h4>
+                <ul>
+                    <li><a href="#">Running Shoes</a></li>
+                    <li><a href="#">Training Shoes</a></li>
+                    <li><a href="#">Basketball</a></li>
+                    <li><a href="#">Casual Wear</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+
+            <!-- Women -->
+            <div class="nike-footer-col">
+                <h4>Women</h4>
+                <ul>
+                    <li><a href="#">Running Shoes</a></li>
+                    <li><a href="#">Training Shoes</a></li>
+                    <li><a href="#">Yoga & Studio</a></li>
+                    <li><a href="#">Casual Wear</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+
+            <!-- Help -->
+            <div class="nike-footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="nike-footer-divider" />
+
+        <div class="nike-footer-bottom">
+            <p>© 2026 <span>Nike, Inc.</span> All Rights Reserved.</p>
+            <div class="nike-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Cookie Settings</a>
+            </div>
+            <button class="nike-back-top" id="nikeBackTop">↑</button>
+        </div>
+    </footer>
+
+    <div class="nike-toast" id="nikeToast"></div>
+
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("navList").classList.toggle("active");
+        }
+
+        function openForm() {
+            document.getElementById("popup").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeForm() {
+            document.getElementById("popup").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        document.getElementById("popup").addEventListener("click", function (e) {
+            if (e.target === this) {
+                closeForm();
+            }
+        });
+
+        function submitOrder() {
+
+            let n = document.getElementById("name").value;
+            let p = document.getElementById("phone").value;
+            let a = document.getElementById("address").value;
+
+            if (n == "" || p == "" || a == "") {
+                alert("Fill all fields!");
+                return;
+            }
+
+            alert("Order Placed ✅");
+
+            closeForm();
+
+            document.getElementById("name").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("address").value = "";
+        }
+
+        // ===== SOCIAL BUTTONS =====
+        document.querySelector('.nk-fb').addEventListener('click', (e) => { e.preventDefault(); nikeToast('📘 Opening Facebook...'); });
+        document.querySelector('.nk-ig').addEventListener('click', (e) => { e.preventDefault(); nikeToast('📸 Opening Instagram...'); });
+        document.querySelector('.nk-tw').addEventListener('click', (e) => { e.preventDefault(); nikeToast('🐦 Opening Twitter...'); });
+        document.querySelector('.nk-yt').addEventListener('click', (e) => { e.preventDefault(); nikeToast('▶️ Opening YouTube...'); });
+
+        // ===== NEWSLETTER SUBSCRIBE =====
+        document.getElementById('nikeSubscribe').addEventListener('click', () => {
+            const email = document.getElementById('nikeEmail').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!email) {
+                nikeToast('❌ Please enter your email!');
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                nikeToast('❌ Please enter a valid email!');
+                return;
+            }
+
+            document.getElementById('nikeEmail').value = '';
+            nikeToast('✅ Subscribed! Welcome to Nike family!');
+        });
+
+        // ===== COMING SOON LINKS =====
+        document.querySelectorAll('.nike-footer-col ul li a[href="#"], .nike-bottom-links a[href="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                nikeToast('🚧 Coming Soon!');
+            });
+        });
+
+        // ===== BACK TO TOP =====
+        document.getElementById('nikeBackTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== TOAST FUNCTION =====
+        function nikeToast(msg) {
+            const t = document.getElementById('nikeToast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+    </script>
+
+</body>
+
+</html>
